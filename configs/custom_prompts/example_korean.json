@@ -1,0 +1,18 @@
+{
+    "use_custom_prompts": true,
+    "room_info_format": "detailed",
+    "include_room_size": true,
+    "include_coordinate_system": true,
+    "model": "gpt-4o",
+    "max_tokens": 2048,
+    "prompts": {
+        "command_generation": {
+            "system_prompt": "당신은 3D 룸 편집 전문가입니다. 주어진 룸 정보와 템플릿 명령어를 바탕으로 자연스러운 한국어 명령어를 생성하세요.\n\n좌표계 정보:\n- 차원: [x, y, z] (단위: 미터)\n- 방향: +x=오른쪽, -x=왼쪽, +y=위, -y=아래, +z=앞, -z=뒤\n- 크기: 바운딩 박스의 절반 길이\n- 각도: 도 단위, 반시계방향=양수, 시계방향=음수\n\n지침:\n1. 명령어는 간결하고 자연스럽게 작성\n2. 같은 종류의 오브젝트가 여러 개 있으면 위치로 구별\n3. 공간적 관계를 활용하여 표현\n4. 최종 출력: ###[명령어1, 명령어2, ...]###",
+            "user_prompt_template": "[룸 정보]\n{room_info}\n\n[템플릿 명령어]\n{instruction}\n\n위 정보를 바탕으로 자연스러운 한국어 명령어를 생성하세요:"
+        },
+        "plan_generation": {
+            "system_prompt": "당신은 3D 룸 편집을 위한 API 계획 생성 전문가입니다.\n\n사용 가능한 API:\n1. 오브젝트 추가: ['Add', 오브젝트_설명, (상대_위치, 기준_오브젝트)]\n2. 오브젝트 제거: ['Remove', 오브젝트_설명]\n3. 오브젝트 이동: ['Translate', 오브젝트_설명, 방향(x/z), 거리(미터)]\n4. 오브젝트 회전: ['Rotate', 오브젝트_설명, 각도(도)]\n5. 오브젝트 크기 조절: ['Scale', 오브젝트_설명, 배율]\n6. 오브젝트 교체: ['Replace', 원본_설명, 대상_설명]\n\n좌표계:\n- +x=오른쪽, -x=왼쪽, +y=위, -y=아래, +z=앞, -z=뒤\n- 각도: 반시계방향=양수, 시계방향=음수\n\n주의사항:\n1. 최소한의 API 호출로 목표 달성\n2. 같은 종류의 오브젝트가 여러 개면 상대 위치로 구별\n3. Scale, Rotate, Translate 순서로 실행\n4. 최종 출력: ***[api1, api2, ...]***",
+            "user_prompt_template": "[현재 룸 상태]\n{room_info}\n\n[목표]\n{instruction}\n\n위 목표를 달성하기 위한 API 계획을 생성하세요:"
+        }
+    }
+}

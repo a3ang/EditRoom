@@ -95,6 +95,47 @@ python3 --sg_config_file configs/bedroom_sg_diffusion.yaml \
         --sg2sc_weight_file SG2SC_WEIGHT
 ```
 
+### 5. Custom LLM Prompts (New!)
+
+You can now customize the room information format and LLM prompts used during inference. This allows you to:
+- Specify room information (objects, positions, rotations, room size)
+- Customize LLM prompts in your preferred language (English, Korean, etc.)
+- Control the format and level of detail in scene descriptions
+
+**Quick Start:**
+```bash
+# Run the demo to see all features
+python3 examples/custom_prompt_demo.py
+
+# Read the comprehensive guide
+cat docs/CUSTOM_PROMPTS_GUIDE.md
+```
+
+**Basic Usage:**
+```python
+from tools.room_info_formatter import RoomInfoFormatter
+from tools.custom_prompt_config import CustomPromptConfig
+
+# Extract room information
+formatter = RoomInfoFormatter(scene)
+room_info = formatter.get_full_room_info(include_room_size=True)
+
+# Use custom prompts
+config = CustomPromptConfig("configs/custom_prompts/example_korean.json")
+message = config.build_prompt(
+    prompt_type="command_generation",
+    scene=scene,
+    instruction="침대를 왼쪽으로 1미터 이동"
+)
+```
+
+**Example Config Files:**
+- `configs/custom_prompts/example_simple.json` - Simple English prompts
+- `configs/custom_prompts/example_korean.json` - Korean prompts
+- `configs/custom_prompts/example_advanced.json` - Advanced prompts with examples
+
+For detailed documentation, see [docs/CUSTOM_PROMPTS_GUIDE.md](./docs/CUSTOM_PROMPTS_GUIDE.md).
+
 
 ## Acknowledgement
 We would like to thank the authors of [ATISS](https://github.com/nv-tlabs/ATISS), [DiffuScene](https://github.com/tangjiapeng/DiffuScene), [OpenShape](https://github.com/Colin97/OpenShape_code), [NAP](https://arxiv.org/abs/2305.16315), [CLIPLayout](https://arxiv.org/abs/2303.03565) and [InstructScene](https://arxiv.org/abs/2402.04717) for their great work and generously providing source codes, which inspired our work and helped us a lot in the implementation.

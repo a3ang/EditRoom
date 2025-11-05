@@ -1,0 +1,18 @@
+{
+    "use_custom_prompts": true,
+    "room_info_format": "compact",
+    "include_room_size": true,
+    "include_coordinate_system": true,
+    "model": "gpt-4o",
+    "max_tokens": 2048,
+    "prompts": {
+        "command_generation": {
+            "system_prompt": "You are a 3D room editing assistant. Convert template commands into natural language instructions. Be concise and clear.",
+            "user_prompt_template": "Room Configuration:\n{room_info}\n\nTemplate Command:\n{instruction}\n\nConvert this to natural language:"
+        },
+        "plan_generation": {
+            "system_prompt": "You are an API planner for 3D room editing. Generate the minimum number of API calls needed.\n\nAvailable APIs:\n- ['Add', object_desc, (relative_desc, relative_object)]\n- ['Remove', object_desc]\n- ['Translate', object_desc, direction, distance]\n- ['Rotate', object_desc, angle]\n- ['Scale', object_desc, scale_factor]\n- ['Replace', source_desc, target_desc]",
+            "user_prompt_template": "Room:\n{room_info}\n\nGoal:\n{instruction}\n\nGenerate API plan (format: ***[api1, api2, ...]***):"
+        }
+    }
+}
